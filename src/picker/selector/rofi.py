@@ -76,7 +76,8 @@ class Rofi(Selector):
     ) -> list[str]:
         if use_icons and not show_description:
             return [
-                f"\0meta\x1f{entry.description_html}\x1ficon\x1f<span>{entry.character_html}</span>" for entry in characters
+                f"\0meta\x1f{entry.description_html}\x1ficon\x1f<span>{entry.character_html}</span>"
+                for entry in characters
             ]
         elif use_icons and show_description:
             return [f"{entry.description_html}\0icon\x1f<span>{entry.character_html}</span>" for entry in characters]

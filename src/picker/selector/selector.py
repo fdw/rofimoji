@@ -76,7 +76,7 @@ class Selector(ABC):
             for modifier in emoji_data.fitzpatrick_modifiers
         ]
 
-    def basic_format_characters(self, characters: list[CharacterEntry]) -> list[str]:
+    def _basic_format_characters(self, characters: list[CharacterEntry]) -> list[str]:
         return [f"{entry.character} {entry.description}" for entry in characters]
 
     def _extract_char_from_output(self, line: str) -> str:

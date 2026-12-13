@@ -8,16 +8,14 @@ from .paths import recents_file_location
 
 def load_recent_characters(max_recent: int, files: list[str]) -> list[CharacterEntry]:
     try:
-        return [
-            CharacterEntry(char.strip("\n"))
-            for char in __filename_for(files).read_text().strip("\n").split("\n")
-        ][:max_recent]
+        return [CharacterEntry(char.strip("\n")) for char in __filename_for(files).read_text().strip("\n").split("\n")][
+            :max_recent
+        ]
     except FileNotFoundError:
         return []
     except NotADirectoryError:
         recents = [
-            CharacterEntry(char.strip("\n"))
-            for char in recents_file_location.read_text().strip("\n").split("\n")
+            CharacterEntry(char.strip("\n")) for char in recents_file_location.read_text().strip("\n").split("\n")
         ][:max_recent]
         recents_file_location.unlink()
         save_recent_characters("".join(recent.character for recent in recents), max_recent, files)

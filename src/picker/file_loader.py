@@ -6,7 +6,9 @@ from .models import CharacterEntry
 from .paths import custom_additional_files_location
 
 
-def read_characters_from_files(files: list[str], frecent: list[CharacterEntry], use_additional: bool) -> list[CharacterEntry]:
+def read_characters_from_files(
+    files: list[str], frecent: list[CharacterEntry], use_additional: bool
+) -> list[CharacterEntry]:
     all_characters: dict[str, CharacterEntry] = {}
 
     for entry in frecent:

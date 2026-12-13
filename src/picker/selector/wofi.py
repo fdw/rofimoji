@@ -27,7 +27,10 @@ class Wofi(Selector):
         parameters = ["wofi", "--dmenu", "--allow-markup", "-i", "-p", prompt, *additional_args]
 
         wofi = run(
-            parameters, input="\n".join(self.basic_format_characters(characters)), capture_output=True, encoding="utf-8"
+            parameters,
+            input="\n".join(self._basic_format_characters(characters)),
+            capture_output=True,
+            encoding="utf-8",
         )
         return DEFAULT(), [self._extract_char_from_output(line) for line in wofi.stdout.splitlines()]
 

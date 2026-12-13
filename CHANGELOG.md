@@ -2,6 +2,12 @@
 ## Changed
 - Kaomoji are obtained from [FontVibe](https://fontvibe.ai/tools/kaomoji) and split into multiple files
 
+## Fixed
+- Cancelling the skin tone selection in fuzzel no longer crashes.
+
+## Added
+- Fuzzel supports `--hidden-descriptions`.
+
 # [6.9.0] - 2026-09-18
 ## Changed
 - Update to Unicode 18!

@@ -77,7 +77,8 @@ _${XDG_DATA_HOME}/rofimoji/data_) can be selected with *--files*.
 
 *--hidden-descriptions*
 	List only the characters, not their descriptions. Descriptions
-	remain searchable. Only meaningful for the _rofi_ selector.
+	remain searchable. Only meaningful for the _rofi_ and _fuzzel_
+	selectors.
 
 *--use-icons*
 	Render characters as icons in _rofi_. Not used by other selectors.

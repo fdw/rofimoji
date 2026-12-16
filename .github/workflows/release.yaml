@@ -19,7 +19,7 @@ jobs:
       - name: Set up Python and uv
         uses: astral-sh/setup-uv@v8.1.0
         with:
-          python-version: 3.13
+          python-version: 3.15
           enable-cache: true
           cache-dependency-glob: "uv.lock"
           github-token: ${{ secrets.CUSTOM_GITHUB_TOKEN }}

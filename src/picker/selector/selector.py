@@ -80,7 +80,9 @@ class Selector(ABC):
         return [f"{entry.character} {entry.description}" for entry in characters]
 
     def _extract_char_from_output(self, line: str) -> str:
-        return re.match(r"^(?:\u200e(?! ))?(?P<char>.[^ ]*)( .*|$)", line).group("char")
+        match = re.match(r"^(?:\u200e(?! ))?(?P<char>.[^ ]*)( .*|$)", line)
+        assert match is not None
+        return match.group("char")
 
 
 class NoSelectorFoundException(Exception):

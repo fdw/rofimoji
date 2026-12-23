@@ -6,12 +6,13 @@ import aiofiles
 import aiohttp
 from aiohttp import ClientSession, ClientTimeout
 from bs4 import BeautifulSoup
-from lxml import etree
-from lxml.etree import XPath
+from lxml import etree  # ty: ignore[missing-module-member]
+from lxml.etree import XPath  # ty: ignore[import-not-found]
 
 from .blockfactory import Block
 from .characterfactory import Character
 from .extractor import Extractor
+from .utils import unwrap
 
 
 class EmojiExtractor(Extractor):
@@ -98,17 +99,17 @@ class EmojiExtractor(Extractor):
     def __parse_emoji_list(self, data: str) -> None:
         html_content = BeautifulSoup(data, "lxml")
 
-        current_title = None
+        current_title = ""
         current_emojis: list[Character] = []
-        for row in html_content.find("table").find_all("tr"):
+        for row in unwrap(html_content.find("table")).find_all("tr"):
             if row.th and "bighead" in row.th["class"]:
                 if current_title:
                     self.__all_blocks.append(Block(current_title, current_emojis))
-                current_title = row.a.string
+                current_title = unwrap(unwrap(row.a).string)
                 current_emojis = []
             elif not row.th:
-                emoji = row.find("td", {"class": "chars"}).string
-                description = row.find("td", {"class": "name"}).string.replace("⊛ ", "")
+                emoji = unwrap(unwrap(row.find("td", {"class": "chars"})).string)
+                description = unwrap(unwrap(row.find("td", {"class": "name"})).string).replace("⊛ ", "")
                 current_emojis.append(
                     Character(
                         emoji if emoji in self.__ep_emojis or len(emoji) > 1 else f"{emoji}️",

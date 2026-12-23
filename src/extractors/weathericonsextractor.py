@@ -6,6 +6,7 @@ from bs4 import BeautifulSoup
 
 from .characterfactory import Character
 from .extractor import Extractor
+from .utils import unwrap
 
 
 class WeatherIconsExtractor(Extractor):
@@ -26,8 +27,10 @@ class WeatherIconsExtractor(Extractor):
             ) as response:
                 html_content = BeautifulSoup(await response.text(), "xml")
 
-                for row in html_content.find("resources").find_all("string"):
-                    self.__icons.append(Character(row.string, row["name"]))
+                for row in unwrap(html_content.find("resources")).find_all("string"):
+                    name = row["name"]
+                    assert isinstance(name, str)
+                    self.__icons.append(Character(unwrap(row.string), name))
 
     async def __write_to_file(self, target: Path) -> None:
         async with aiofiles.open(target / "weathericons.csv", mode="w") as character_file:

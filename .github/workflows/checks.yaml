@@ -27,3 +27,7 @@ jobs:
 
     - name: Run ruff
       run: uv run ruff check
+
+    - name: Run ty
+      if: matrix.python-version == '3.15'
+      run: uv run ty check src

@@ -6,6 +6,7 @@ from bs4 import BeautifulSoup
 
 from .characterfactory import Character
 from .extractor import Extractor
+from .utils import unwrap
 
 
 class FileIconsExtractor(Extractor):
@@ -27,11 +28,12 @@ class FileIconsExtractor(Extractor):
                 for line in (await response.text()).split("\n"):
                     if line and line.strip().startswith("<tbody>"):
                         html = BeautifulSoup(line, "lxml")
-                        name = html.find_all("td")[1].string
-                        codepoint = int(html.find_all("td")[2].code.string[1:], 16)
+                        cells = html.find_all("td")
+                        name = unwrap(cells[1].string)
+                        code = unwrap(unwrap(cells[2].code).string)
                         self.__icons.append(
                             Character(
-                                codepoint,
+                                int(code[1:], 16),
                                 name,
                             )
                         )

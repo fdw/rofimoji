@@ -20,7 +20,7 @@ class WlImeTypeTyper(Typer):
         run(["wl-ime-type", characters])
 
     def insert_from_clipboard(self, active_window: str) -> None:
-        return "not possible with wl-ime-type"
+        """Not possible with wl-ime-type."""
 
     def type_numerical(self, codepoints: list[int], active_window: str) -> None:
-        return "not possible with wl-ime-type"
+        """Not possible with wl-ime-type."""

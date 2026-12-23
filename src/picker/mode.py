@@ -81,6 +81,7 @@ class State:
     @property
     def current_input(self) -> str:
         temp = self.__current_input
+        assert temp is not None
         self.__current_input = None
         return temp
 
@@ -142,7 +143,7 @@ class ModeRofimoji:
         )
         state.output += "\n"
 
-        state.step += 1
+        state.step = Step(state.step + 1)
 
     def __format_recent_characters(self, recent_characters: list[CharacterEntry]) -> str:
         pairings = [
@@ -173,14 +174,14 @@ class ModeRofimoji:
                 state.return_code - 10
             ].character
             state.reset_current_input()
-            state.step += 2
+            state.step = Step(state.step + 2)
             return
         elif state.return_code:
             new_actions = self.__choose_action_from_return_code(state.return_code)
             if new_actions:
                 state.actions = new_actions
             state.unprocessed_characters = state.current_input.splitlines()
-            state.step += 1
+            state.step = Step(state.step + 1)
             return
         else:
             return
@@ -203,7 +204,9 @@ class ModeRofimoji:
                 return []
 
     def __extract_char_from_input(self, line) -> str:
-        return re.match(r"^(?:\u200e(?! ))?(?P<char>.[^ ]*)( .*|$)", line).group("char")
+        match = re.match(r"^(?:\u200e(?! ))?(?P<char>.[^ ]*)( .*|$)", line)
+        assert match is not None
+        return match.group("char")
 
     def select_skin_tone(self, state: State) -> None:
         if state.has_input:
@@ -243,22 +246,22 @@ class ModeRofimoji:
                 state.processed_characters += character + fitzpatrick_modifiers_reversed[self.args.skin_tone]
             state.unprocessed_characters.pop(0)
 
-        state.step += 1
+        state.step = Step(state.step + 1)
 
     def choose_action(self, state: State) -> None:
         if state.has_input:
             state.actions = [Action(state.current_input)]
-            state.step += 1
+            state.step = Step(state.step + 1)
             return
 
         if Action.MENU in state.actions:
             state.output = "\n".join([str(it) for it in Action if it != Action.MENU])
             return
 
-        state.step += 1
+        state.step = Step(state.step + 1)
 
     def execute_actions(self, state: State) -> str | None:
         save_recent_characters(state.processed_characters, self.args.max_recent, self.args.files)
         execute_action(state.processed_characters, state.actions, "")
-        state.step += 1
+        state.step = Step(state.step + 1)
         return
